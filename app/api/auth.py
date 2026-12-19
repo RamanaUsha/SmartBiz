@@ -119,8 +119,13 @@ def forgot_password(
         .first()
     )
 
+    import logging
+
     if not existing_user:
+        logging.warning("Password reset: account not found")
         return generic_response
+
+    logging.info("Password reset: account found")
 
     # Invalidate previously issued reset tokens.
     db.query(PasswordResetTokenDB).filter(
@@ -143,10 +148,12 @@ def forgot_password(
     db.commit()
 
     try:
+        logging.info("Password reset: attempting SMTP delivery")
         send_password_reset_email(
             existing_user.email,
             raw_token
         )
+        logging.info("Password reset: SMTP delivery completed")
     except Exception:
         # Do not leave a usable token when email delivery fails.
         reset_record.is_used = True
