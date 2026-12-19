@@ -1,7 +1,8 @@
+﻿import json
 import os
-import smtplib
-from email.message import EmailMessage
 from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -11,19 +12,14 @@ def send_password_reset_email(
     recipient_email: str,
     reset_token: str
 ) -> None:
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_username = os.getenv("SMTP_USERNAME")
-    smtp_password = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
+    api_key = os.getenv("SENDGRID_API_KEY")
     from_email = os.getenv("SMTP_FROM_EMAIL")
-    use_tls = os.getenv("SMTP_USE_TLS", "true").lower() == "true"
     app_base_url = os.getenv("APP_BASE_URL", "").rstrip("/")
 
     required_settings = {
-        "SMTP_USERNAME": smtp_username,
-        "SMTP_PASSWORD": smtp_password,
+        "SENDGRID_API_KEY": api_key,
         "SMTP_FROM_EMAIL": from_email,
-        "APP_BASE_URL": app_base_url
+        "APP_BASE_URL": app_base_url,
     }
 
     missing_settings = [
@@ -36,19 +32,26 @@ def send_password_reset_email(
             + ", ".join(missing_settings)
         )
 
-
     reset_url = (
-        f"{app_base_url}/dashboard?{urlencode({'token': reset_token})}"
+        f"{app_base_url}/dashboard?"
+        f"{urlencode({'token': reset_token})}"
     )
 
-    message = EmailMessage()
-    message["Subject"] = "Reset your SmartBiz password"
-    message["From"] = from_email
-    message["To"] = recipient_email
-
-    message.set_content(
-        f"""
-Hello,
+    payload = {
+        "personalizations": [
+            {
+                "to": [{"email": recipient_email}]
+            }
+        ],
+        "from": {
+            "email": from_email,
+            "name": "SmartBiz",
+        },
+        "subject": "Reset your SmartBiz password",
+        "content": [
+            {
+                "type": "text/plain",
+                "value": f"""Hello,
 
 We received a request to reset your SmartBiz password.
 
@@ -63,13 +66,23 @@ this email.
 
 Regards,
 SmartBiz Team
-"""
+""",
+            }
+        ],
+    }
+
+    request = Request(
+        "https://api.sendgrid.com/v3/mail/send",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
     )
 
-    with smtplib.SMTP(smtp_host, smtp_port, timeout=15) as server:
-        if use_tls:
-            server.starttls()
-
-        server.login(smtp_username, smtp_password)
-        server.send_message(message)
-
+    with urlopen(request, timeout=20) as response:
+        if response.status != 202:
+            raise RuntimeError(
+                f"SendGrid returned unexpected status: {response.status}"
+            )

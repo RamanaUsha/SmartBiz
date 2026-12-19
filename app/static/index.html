@@ -755,7 +755,7 @@
             </div>
 
             <div class="account-intro-footer">
-                SmartBiz Â· Business intelligence workspace
+                SmartBiz &#183; Business intelligence workspace
             </div>
         </div>
 
@@ -886,13 +886,13 @@
 
         <nav>
             <a class="nav-link active" href="#overview">
-                <span class="nav-icon">â–¦</span> Overview
+                        <span class="nav-icon">&#9635;</span> Overview
             </a>
             <a class="nav-link" href="#workspace">
-                <span class="nav-icon">â–¤</span> Data workspace
+                        <span class="nav-icon">&#9633;</span> Data workspace
             </a>
             <a class="nav-link" href="#analytics">
-                <span class="nav-icon">â–¥</span> Analytics
+                        <span class="nav-icon">&#9651;</span> Analytics
             </a>
 
         </nav>
@@ -915,7 +915,7 @@
 
             <div class="topbar-actions">
                 <button class="theme-button" id="themeButton" onclick="toggleTheme()">
-                    â˜€ Light mode
+                    &#9728; Light mode
                 </button>
                 <div class="profile-menu-wrap">
     <button
@@ -929,7 +929,7 @@
             <span class="profile-name" id="profileName">Account</span>
             <span class="profile-caption">Personal workspace</span>
         </span>
-        <span>âŒ„</span>
+                    <span>&#128100;</span>
     </button>
 
     <div class="profile-dropdown hidden" id="profileDropdown">
@@ -966,7 +966,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Total revenue</span>
-                            <span class="metric-icon">â‚¹</span>
+                            <span class="metric-icon">&#8377;</span>
                         </div>
                         <div class="metric-value" id="revenue">-</div>
                         <div class="metric-caption">Sales revenue</div>
@@ -976,7 +976,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Total orders</span>
-                            <span class="metric-icon">â–£</span>
+                            <span class="metric-icon">&#9632;</span>
                         </div>
                         <div class="metric-value" id="orders">-</div>
                         <div class="metric-caption">Orders processed</div>
@@ -986,7 +986,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Quantity sold</span>
-                            <span class="metric-icon">â†—</span>
+                            <span class="metric-icon">&#8596;</span>
                         </div>
                         <div class="metric-value" id="quantity">-</div>
                         <div class="metric-caption">Units sold</div>
@@ -996,7 +996,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Total products</span>
-                            <span class="metric-icon">â—‡</span>
+                            <span class="metric-icon">&#9671;</span>
                         </div>
                         <div class="metric-value" id="products">-</div>
                         <div class="metric-caption">Products in inventory</div>
@@ -1006,7 +1006,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Inventory value</span>
-                            <span class="metric-icon">â–¤</span>
+                            <span class="metric-icon">&#9633;</span>
                         </div>
                         <div class="metric-value" id="inventoryValue">-</div>
                         <div class="metric-caption">Current inventory valuation</div>
@@ -1016,7 +1016,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Low-stock products</span>
-                            <span class="metric-icon">âš </span>
+                            <span class="metric-icon">&#9888;</span>
                         </div>
                         <div class="metric-value" id="lowStockCount">-</div>
                         <div class="metric-caption">Items requiring attention</div>
@@ -1104,7 +1104,7 @@
                             onclick="analyzeBusiness()"
                             disabled
                         >
-                            Analyze business data â†’
+                                    Analyze business data &#8594;
                         </button>
                         <span class="page-description" id="analyzeHint">Sign in before running an analysis.</span>
                     </div>
@@ -1183,7 +1183,7 @@
             </section>
 
             <footer class="footer">
-                SmartBiz Â· Business data and analytics workspace
+                SmartBiz &#183; Business data and analytics workspace
             </footer>
 
         </main>
@@ -1199,7 +1199,7 @@
         document.documentElement.setAttribute("data-theme", theme);
 
         const button = document.getElementById("themeButton");
-        button.textContent = theme === "dark" ? "â˜€ Light mode" : "â˜¾ Dark mode";
+        button.textContent = theme === "dark" ? "\u2600 Light mode" : "\u263E Dark mode";
 
         const themeColor = document.querySelector('meta[name="theme-color"]');
         themeColor.content = theme === "dark" ? "#0b1220" : "#f4f7fc";
