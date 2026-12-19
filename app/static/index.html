@@ -387,6 +387,25 @@
     font-size: 12px;
     text-align: center;
 }
+.forgot-password {
+    text-align: right;
+    margin-top: 12px;
+}
+
+#forgotPasswordButton {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+#forgotPasswordButton:hover {
+    text-decoration: underline;
+    color: var(--accent-hover);
+}
 
 .auth-switch button {
     border: 0;
@@ -736,7 +755,7 @@
             </div>
 
             <div class="account-intro-footer">
-                SmartBiz · Business intelligence workspace
+                SmartBiz Â· Business intelligence workspace
             </div>
         </div>
 
@@ -787,6 +806,58 @@
                     </button>
                 </div>
             </div>
+            <div class="forgot-password">
+    <button
+        type="button"
+        id="forgotPasswordButton"
+        onclick="showForgotPassword()"
+    >
+        Forgot password?
+    </button>
+</div>
+            <button
+    type="button"
+    class="primary-button hidden"
+    id="resetRequestButton"
+    onclick="requestPasswordReset()"
+>
+    Send reset link
+</button>
+
+            <div id="resetPasswordForm" class="hidden">
+                <div class="field">
+                    <label for="newPassword">New password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter your new password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm new password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your new password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="resetPasswordButton"
+                    onclick="submitPasswordReset()"
+                >
+                    Reset password
+                </button>
+            </div>
 
             <p id="authStatus" class="auth-status" aria-live="polite"></p>
 
@@ -815,13 +886,13 @@
 
         <nav>
             <a class="nav-link active" href="#overview">
-                <span class="nav-icon">▦</span> Overview
+                <span class="nav-icon">â–¦</span> Overview
             </a>
             <a class="nav-link" href="#workspace">
-                <span class="nav-icon">▤</span> Data workspace
+                <span class="nav-icon">â–¤</span> Data workspace
             </a>
             <a class="nav-link" href="#analytics">
-                <span class="nav-icon">▥</span> Analytics
+                <span class="nav-icon">â–¥</span> Analytics
             </a>
 
         </nav>
@@ -844,7 +915,7 @@
 
             <div class="topbar-actions">
                 <button class="theme-button" id="themeButton" onclick="toggleTheme()">
-                    ☀ Light mode
+                    â˜€ Light mode
                 </button>
                 <div class="profile-menu-wrap">
     <button
@@ -858,7 +929,7 @@
             <span class="profile-name" id="profileName">Account</span>
             <span class="profile-caption">Personal workspace</span>
         </span>
-        <span>⌄</span>
+        <span>âŒ„</span>
     </button>
 
     <div class="profile-dropdown hidden" id="profileDropdown">
@@ -895,7 +966,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Total revenue</span>
-                            <span class="metric-icon">₹</span>
+                            <span class="metric-icon">â‚¹</span>
                         </div>
                         <div class="metric-value" id="revenue">-</div>
                         <div class="metric-caption">Sales revenue</div>
@@ -905,7 +976,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Total orders</span>
-                            <span class="metric-icon">▣</span>
+                            <span class="metric-icon">â–£</span>
                         </div>
                         <div class="metric-value" id="orders">-</div>
                         <div class="metric-caption">Orders processed</div>
@@ -915,7 +986,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Quantity sold</span>
-                            <span class="metric-icon">↗</span>
+                            <span class="metric-icon">â†—</span>
                         </div>
                         <div class="metric-value" id="quantity">-</div>
                         <div class="metric-caption">Units sold</div>
@@ -925,7 +996,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Total products</span>
-                            <span class="metric-icon">◇</span>
+                            <span class="metric-icon">â—‡</span>
                         </div>
                         <div class="metric-value" id="products">-</div>
                         <div class="metric-caption">Products in inventory</div>
@@ -935,7 +1006,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Inventory value</span>
-                            <span class="metric-icon">▤</span>
+                            <span class="metric-icon">â–¤</span>
                         </div>
                         <div class="metric-value" id="inventoryValue">-</div>
                         <div class="metric-caption">Current inventory valuation</div>
@@ -945,7 +1016,7 @@
                     <div class="card metric-card">
                         <div class="metric-top">
                             <span class="metric-label">Low-stock products</span>
-                            <span class="metric-icon">⚠</span>
+                            <span class="metric-icon">âš </span>
                         </div>
                         <div class="metric-value" id="lowStockCount">-</div>
                         <div class="metric-caption">Items requiring attention</div>
@@ -1033,7 +1104,7 @@
                             onclick="analyzeBusiness()"
                             disabled
                         >
-                            Analyze business data →
+                            Analyze business data â†’
                         </button>
                         <span class="page-description" id="analyzeHint">Sign in before running an analysis.</span>
                     </div>
@@ -1112,7 +1183,7 @@
             </section>
 
             <footer class="footer">
-                SmartBiz · Business data and analytics workspace
+                SmartBiz Â· Business data and analytics workspace
             </footer>
 
         </main>
@@ -1128,7 +1199,7 @@
         document.documentElement.setAttribute("data-theme", theme);
 
         const button = document.getElementById("themeButton");
-        button.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+        button.textContent = theme === "dark" ? "â˜€ Light mode" : "â˜¾ Dark mode";
 
         const themeColor = document.querySelector('meta[name="theme-color"]');
         themeColor.content = theme === "dark" ? "#0b1220" : "#f4f7fc";
@@ -1175,33 +1246,69 @@
     let currentUserEmail = "";
     let authMode = "login";
 
-    // Switch between login and registration screens.
+    let resetToken = "";
+
+    // Control the login, registration, forgot-password and reset screens.
     function setAuthMode(mode) {
         authMode = mode;
 
         const registering = mode === "register";
+        const forgot = mode === "forgot";
+        const resetting = mode === "reset";
 
         document.getElementById("accountFormTitle").textContent =
-            registering ? "Create your account" : "Welcome back";
+            registering ? "Create your account" :
+            forgot ? "Forgot password?" :
+            resetting ? "Create a new password" :
+            "Welcome back";
 
         document.getElementById("accountFormDescription").textContent =
             registering
                 ? "Create an account to access your SmartBiz workspace."
+                : forgot
+                ? "Enter your registered email to receive a reset link."
+                : resetting
+                ? "Choose a new password for your SmartBiz account."
                 : "Sign in to continue to your business workspace.";
 
+        document.getElementById("authEmail").parentElement
+            .classList.toggle("hidden", resetting);
+
+        document.getElementById("authPassword").parentElement
+            .classList.toggle("hidden", forgot || resetting);
+
         document.getElementById("loginButton").classList.toggle(
-            "hidden", registering
+            "hidden", registering || forgot || resetting
         );
 
         document.getElementById("registerButton").classList.toggle(
             "hidden", !registering
         );
 
+        document.getElementById("forgotPasswordButton").parentElement
+            .classList.toggle("hidden", mode !== "login");
+
+        document.getElementById("resetRequestButton").classList.toggle(
+            "hidden", !forgot
+        );
+
+        document.getElementById("resetPasswordForm").classList.toggle(
+            "hidden", !resetting
+        );
+
         document.getElementById("authSwitchText").textContent =
-            registering ? "Already have an account?" : "New to SmartBiz?";
+            registering ? "Already have an account?" :
+            forgot ? "Remember your password?" :
+            "New to SmartBiz?";
 
         document.getElementById("authSwitchButton").textContent =
-            registering ? "Sign in" : "Create an account";
+            registering ? "Sign in" :
+            forgot ? "Back to sign in" :
+            "Create an account";
+
+        document.getElementById("authSwitchButton").classList.toggle(
+            "hidden", resetting
+        );
 
         document.getElementById("authPassword").autocomplete =
             registering ? "new-password" : "current-password";
@@ -1211,10 +1318,127 @@
         status.textContent = "";
     }
 
-    function toggleAuthMode() {
-        setAuthMode(authMode === "login" ? "register" : "login");
+    function showForgotPassword() {
+        setAuthMode("forgot");
     }
 
+    function toggleAuthMode() {
+        if (authMode === "forgot") {
+            setAuthMode("login");
+        } else {
+            setAuthMode(
+                authMode === "login" ? "register" : "login"
+            );
+        }
+    }
+
+    // Request a password-reset email.
+    async function requestPasswordReset() {
+        const email = document.getElementById("authEmail").value.trim();
+        const status = document.getElementById("authStatus");
+
+        if (!email) {
+            status.className = "auth-status error";
+            status.textContent = "Please enter your email address.";
+            return;
+        }
+
+        status.className = "auth-status";
+        status.textContent = "Requesting reset link...";
+
+        try {
+            const response = await fetch("/auth/forgot-password", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Unable to request a reset link.");
+            }
+
+            status.className = "auth-status success";
+            status.textContent =
+                "If an account exists for this email, a reset link will be sent. Check your inbox.";
+        } catch (error) {
+            status.className = "auth-status error";
+            status.textContent = error.message;
+        }
+    }
+
+    // Submit the new password using the token from the email link.
+    async function submitPasswordReset() {
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const status = document.getElementById("authStatus");
+
+        if (!newPassword || !confirmPassword) {
+            status.className = "auth-status error";
+            status.textContent = "Please complete both password fields.";
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            status.className = "auth-status error";
+            status.textContent = "Your password must contain at least 8 characters.";
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            status.className = "auth-status error";
+            status.textContent = "The passwords do not match.";
+            return;
+        }
+
+        if (!resetToken) {
+            status.className = "auth-status error";
+            status.textContent = "The reset link is missing or invalid. Request a new one.";
+            return;
+        }
+
+        status.className = "auth-status";
+        status.textContent = "Updating your password...";
+
+        try {
+            const response = await fetch("/auth/reset-password", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    token: resetToken,
+                    new_password: newPassword
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Unable to reset your password."
+                );
+            }
+
+            resetToken = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+
+            setAuthMode("login");
+
+            status.className = "auth-status success";
+            status.textContent =
+                "Password reset successfully. Please sign in with your new password.";
+        } catch (error) {
+            status.className = "auth-status error";
+            status.textContent = error.message;
+        }
+    }
     // Update the visible interface after login or logout.
     function updateAuthUI() {
         const loggedIn = accessToken !== null;
@@ -1649,11 +1873,28 @@ document.querySelectorAll(".nav-link").forEach(link => {
     });
 });
 
+function initializePasswordResetFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    resetToken = params.get("token") || "";
+
+    if (resetToken) {
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+
+        setAuthMode("reset");
+    }
+}
+
 // Default dashboard view
 showView("overview");
-    // Initialize page
-    initializeTheme();
-    updateAuthUI();
+
+// Initialize page
+initializeTheme();
+initializePasswordResetFromUrl();
+updateAuthUI();
 </script>
 
 </body>
