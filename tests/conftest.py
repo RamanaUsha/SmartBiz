@@ -10,6 +10,7 @@ from app.main import app
 from app.models.customer_db import CustomerDB
 from app.models.audit_log_db import AuditLogDB
 from app.models.user_db import UserDB
+from app.models.analytics_history_db import AnalyticsHistoryDB
 
 # Use the same PostgreSQL connection, but connect to the test database.
 TEST_DATABASE_URL = make_url(DATABASE_URL).set(
@@ -40,6 +41,7 @@ def db_session(setup_test_database):
 
     db.query(AuditLogDB).delete()
     db.query(CustomerDB).delete()
+    db.query(AnalyticsHistoryDB).delete()
     db.query(UserDB).delete()
     db.commit()
 
@@ -47,6 +49,7 @@ def db_session(setup_test_database):
 
     db.query(AuditLogDB).delete()
     db.query(CustomerDB).delete()
+    db.query(AnalyticsHistoryDB).delete()
     db.query(UserDB).delete()
     db.commit()
     db.close()
