@@ -13,13 +13,40 @@ password_hash = PasswordHash.recommended()
 
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
-JWT_ACCESS_TOKEN_EXPIRE_MINUTES = int(
-    os.getenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES", "30")
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES = os.getenv(
+    "JWT_ACCESS_TOKEN_EXPIRE_MINUTES",
+    "30"
 )
 
-
+# Validate JWT secret
 if not JWT_SECRET_KEY:
     raise RuntimeError("JWT_SECRET_KEY is missing from .env")
+
+if len(JWT_SECRET_KEY) < 32:
+    raise RuntimeError(
+        "JWT_SECRET_KEY must contain at least 32 characters"
+    )
+
+# Validate JWT algorithm
+if JWT_ALGORITHM != "HS256":
+    raise RuntimeError(
+        "Unsupported JWT algorithm. Only HS256 is allowed."
+    )
+
+# Validate token expiration
+try:
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES = int(
+        JWT_ACCESS_TOKEN_EXPIRE_MINUTES
+    )
+except ValueError:
+    raise RuntimeError(
+        "JWT_ACCESS_TOKEN_EXPIRE_MINUTES must be an integer"
+    )
+
+if JWT_ACCESS_TOKEN_EXPIRE_MINUTES <= 0:
+    raise RuntimeError(
+        "JWT_ACCESS_TOKEN_EXPIRE_MINUTES must be greater than zero"
+    )
 
 
 def hash_password(password: str) -> str:
