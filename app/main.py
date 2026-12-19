@@ -1,4 +1,9 @@
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 
 from app.api.customer import router as customer_router
 from app.api.spreadsheet import router as spreadsheet_router
@@ -6,10 +11,9 @@ from app.api.audit import router as audit_router
 from app.api.sales import router as sales_router
 from app.api.inventory import router as inventory_router
 from app.api.analytics import router as analytics_router
-from pathlib import Path
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
 from app.api.auth import router as auth_router
+
+from app.database import engine
 
 app = FastAPI(
     title="SmartBiz API",
@@ -35,9 +39,23 @@ def home():
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "status": "healthy",
+            "database": "connected"
+        }
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status": "unhealthy",
+                "database": "disconnected"
+            }
+        )
 BASE_DIR = Path(__file__).resolve().parent
 
 app.mount(
