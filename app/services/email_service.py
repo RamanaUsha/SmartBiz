@@ -19,15 +19,23 @@ def send_password_reset_email(
     use_tls = os.getenv("SMTP_USE_TLS", "true").lower() == "true"
     app_base_url = os.getenv("APP_BASE_URL", "").rstrip("/")
 
-    if not all([
-        smtp_username,
-        smtp_password,
-        from_email,
-        app_base_url
-    ]):
+    required_settings = {
+        "SMTP_USERNAME": smtp_username,
+        "SMTP_PASSWORD": smtp_password,
+        "SMTP_FROM_EMAIL": from_email,
+        "APP_BASE_URL": app_base_url
+    }
+
+    missing_settings = [
+        name for name, value in required_settings.items() if not value
+    ]
+
+    if missing_settings:
         raise RuntimeError(
-            "Email service configuration is incomplete."
+            "Email service configuration is incomplete. Missing: "
+            + ", ".join(missing_settings)
         )
+
 
     reset_url = (
         f"{app_base_url}/dashboard?{urlencode({'token': reset_token})}"
@@ -64,3 +72,4 @@ SmartBiz Team
 
         server.login(smtp_username, smtp_password)
         server.send_message(message)
+
